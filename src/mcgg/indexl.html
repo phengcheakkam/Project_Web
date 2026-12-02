@@ -4,7 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Magic Chess: Go Go Top-Up</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="../shared/game-page.css" />
+    <style>
+      :root {
+        --game-color: #9965f4;
+        --game-rgb: 153, 101, 244;
+      }
+    </style>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
   </head>
 
@@ -28,7 +34,7 @@
     <main>
       <section class="product-page">
         <div class="container">
-          <a class="back-button" href="#" data-i18n="allGames">← All games</a>
+          <a class="back-button" href="../Home/index.html" data-i18n="allGames">← All games</a>
 
           <div class="product-banner">
             <img
@@ -38,8 +44,8 @@
             />
 
             <div class="banner-copy">
-              <span>PUBG</span>
-              <h1>PUBG MOBILE</h1>
+              <span>MCGG</span>
+              <h1>Magic Chess Go Go</h1>
               <p data-i18n="tokensTopup">Tokens top-up</p>
             </div>
 
@@ -258,7 +264,7 @@
                   alt="Magic Chess: Go Go"
                 />
                 <div>
-                  <span>PUBG</span>
+                  <span>MCGG</span>
                   <strong>Magic Chess: Go Go</strong>
                 </div>
               </div>
@@ -418,7 +424,28 @@
         </form>
       </div>
     </div>
-    
-    <script src="script.js"></script>
+    <!-- Order Success Modal -->
+    <div class="modal-backdrop" id="orderModal" hidden>
+      <div class="modal-card" role="dialog">
+        <button class="modal-close-icon" id="closeOrderIcon" type="button">✕</button>
+        <div class="modal-badge success">✔</div>
+        <h2>Order submitted!</h2>
+        <p>Thank you. Your UC will be sent to your account soon.</p>
+
+        <div class="order-receipt">
+          <div><span>Order ID</span><b id="rcOrderId"></b></div>
+          <div><span>Player ID</span><b id="rcPlayer"></b></div>
+          <div><span>Package</span><b id="rcPackage"></b></div>
+          <div><span>Payment</span><b id="rcPayment"></b></div>
+          <div class="receipt-total"><span>Total</span><b id="rcTotal"></b></div>
+        </div>
+
+        <button class="modal-close-btn" id="closeOrderBtn" type="button">Done</button>
+      </div>
+    </div>
+    <script src="../shared/page-ui.js"></script>
+    <script>
+      window.initializePageUI();
+    </script>
   </body>
 </html>

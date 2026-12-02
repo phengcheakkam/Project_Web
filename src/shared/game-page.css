@@ -13,6 +13,7 @@
   --header: rgba(255, 255, 255, 0.82);
   --shadow: rgba(35, 33, 73, 0.09);
   --game-color: #9965f4;
+  --game-rgb: 153, 101, 244;
 }
 
 * {
@@ -46,7 +47,6 @@ body.dark {
   --primary-soft: #282541;
   --header: rgba(16, 17, 22, 0.84);
   --shadow: rgba(0, 0, 0, 0.28);
-  --game-color: #9965f4;
 }
 
 button,
@@ -192,7 +192,7 @@ a {
   border: 1px solid var(--border);
   border-radius: 23px;
   background:
-    radial-gradient(circle at 85% 30%, rgba(153, 101, 244, 0.23), transparent 31%),
+    radial-gradient(circle at 85% 30%, rgba(var(--game-rgb), 0.23), transparent 31%),
     var(--surface);
 }
 
@@ -237,11 +237,45 @@ a {
   height: 220px;
   position: absolute;
   right: 8%;
-  border: 1px solid rgba(153, 101, 244, 0.32);
+  border: 1px solid rgba(var(--game-rgb), 0.32);
   border-radius: 50%;
   box-shadow:
-    0 0 0 35px rgba(153, 101, 244, 0.06),
-    0 0 0 70px rgba(153, 101, 244, 0.04);
+    0 0 0 35px rgba(var(--game-rgb), 0.06),
+    0 0 0 70px rgba(var(--game-rgb), 0.04);
+}
+
+.modal-badge.success {
+  background: #299866;
+}
+
+.order-receipt {
+  display: grid;
+  gap: 11px;
+  margin-bottom: 22px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+}
+
+.order-receipt > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 12px;
+}
+
+.order-receipt span {
+  color: var(--muted);
+}
+
+.receipt-total {
+  padding-top: 11px;
+  border-top: 1px dashed var(--border);
+}
+
+.receipt-total b {
+  color: var(--primary);
+  font-size: 16px;
 }
 
 .checkout-layout {
@@ -1021,4 +1055,3 @@ a {
     grid-template-columns: 1fr;
   }
 }
-
